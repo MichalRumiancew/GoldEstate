@@ -1,0 +1,66 @@
+{% extends 'listings/base.html' %}
+
+{% block title %}Oferty Nieruchomości{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Search/Filter Form -->
+    <div class="col-md-3">
+        <h2>Filtruj</h2>
+        <form method="get" action="{% url 'listings:listing_list' %}">
+            <div class="form-group">
+                <label for="location">Lokalizacja</label>
+                <input type="text" name="location" id="location" class="form-control" value="{{ values.location }}">
+            </div>
+            <div class="form-group">
+                <label for="category">Kategoria</label>
+                <select name="category" id="category" class="form-control">
+                    <option value="">Wszystkie</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}" {% if values.category == category.id|stringformat:"s" %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="min_price">Cena od</label>
+                <input type="number" name="min_price" id="min_price" class="form-control" value="{{ values.min_price }}">
+            </div>
+            <div class="form-group">
+                <label for="max_price">Cena do</label>
+                <input type="number" name="max_price" id="max_price" class="form-control" value="{{ values.max_price }}">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Szukaj</button>
+        </form>
+    </div>
+
+    <!-- Listings -->
+    <div class="col-md-9">
+        <h2>Nasze Oferty</h2>
+        <div class="row">
+            {% if listings %}
+                {% for listing in listings %}
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        {% if listing.image %}
+                            <img src="{{ listing.image.url }}" class="card-img-top" alt="{{ listing.title }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ listing.title }}</h5>
+                            <p class="card-text"><strong>Cena:</strong> {{ listing.price }} PLN</p>
+                            <p class="card-text"><strong>Lokalizacja:</strong> {{ listing.location }}</p>
+                            <a href="{% url 'listings:listing_detail' listing.pk %}" class="btn btn-dark">Zobacz szczegóły</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col">
+                    <p>Nie znaleziono ofert spełniających podane kryteria.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

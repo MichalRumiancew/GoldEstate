@@ -1,0 +1,54 @@
+{% extends 'listings/base.html' %}
+
+{% block title %}{{ listing.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        {% if listing.image %}
+            <img src="{{ listing.image.url }}" class="img-fluid mb-4" alt="{{ listing.title }}">
+        {% endif %}
+        <h1>{{ listing.title }}</h1>
+        <p><strong>Lokalizacja:</strong> {{ listing.location }}</p>
+        <p><strong>Kategoria:</strong> {{ listing.category.name }}</p>
+        <hr>
+        <p>{{ listing.description }}</p>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Szczegóły Oferty</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Cena:</strong> {{ listing.price }} PLN</li>
+                    <li class="list-group-item"><strong>Powierzchnia:</strong> {{ listing.area }} m²</li>
+                    <li class="list-group-item"><strong>Liczba pokoi:</strong> {{ listing.rooms }}</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Agent Prowadzący</h5>
+                <p><strong>Imię:</strong> {{ listing.agent.user.first_name }} {{ listing.agent.user.last_name }}</p>
+                <p><strong>Email:</strong> {{ listing.agent.user.email }}</p>
+                <p><strong>Telefon:</strong> {{ listing.agent.phone_number }}</p>
+            </div>
+        </div>
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Skontaktuj się w sprawie oferty</h5>
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-success">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">Wyślij</button>
+                </form>
+            </div>
+        </div>
+        <a href="{% url 'listings:listing_list' %}" class="btn btn-secondary mt-3">Powrót do listy</a>
+    </div>
+</div>
+{% endblock %}
